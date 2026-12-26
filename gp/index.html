@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>제네시스 길포 현황</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&display=swap">
+<script>document.head.append(Object.assign(document.createElement('link'),{rel:'stylesheet',href:'https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css'}))</script>
+<style>
+/* 낮(밝은 테마)과 노을(어두운 테마), 같은 섬을 두 시간대로 */
+:root{color-scheme:light;
+--sky1:#1055ae;--sky2:#2377cf;--sky3:#7cc2f5;--sky4:#cbeaff;--skyink:#0d2a47;--puff:#ffffffd9;
+--cloud:#fff;--haze:#e6f4ff;--ink:#12283f;--soft:#566879;--line:#e2e8ee;--pick:#dff0ff;--gain:#ffd43a;--up:#cf3322;
+--r0:#e9a567;--r1:#d88b4c;--r2:#c26d3d;--r3:#a65734;--r4:#87452d;--r5:#6c3628;--deep:#4b241c;
+--grass:#74c94f;--grass2:#48a23d;--leaf:#3f9e4b;--leaf2:#2b7d3d;--leaf3:#79c95f;--shell:#fff5e0;--shell2:#e9c9a0}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;
+--sky1:#47191a;--sky2:#9c3a2c;--sky3:#ea7d45;--sky4:#ffc98c;--skyink:#32110b;--puff:#ffd9ad80;
+--cloud:#1d1412;--haze:#6a332a;--ink:#f8ede4;--soft:#bda89b;--line:#35261f;--pick:#40291f;--up:#ff9072;
+--r0:#a9603f;--r1:#915035;--r2:#79402e;--r3:#623127;--r4:#4e2620;--r5:#3e1d1a;--deep:#260f0e;
+--grass:#93a441;--grass2:#66782f;--leaf:#5d7032;--leaf2:#435424;--leaf3:#94a34a;--shell:#ffe9c8;--shell2:#d9a26f}}
+:root[data-theme=dark]{color-scheme:dark;
+--sky1:#47191a;--sky2:#9c3a2c;--sky3:#ea7d45;--sky4:#ffc98c;--skyink:#32110b;--puff:#ffd9ad80;
+--cloud:#1d1412;--haze:#6a332a;--ink:#f8ede4;--soft:#bda89b;--line:#35261f;--pick:#40291f;--up:#ff9072;
+--r0:#a9603f;--r1:#915035;--r2:#79402e;--r3:#623127;--r4:#4e2620;--r5:#3e1d1a;--deep:#260f0e;
+--grass:#93a441;--grass2:#66782f;--leaf:#5d7032;--leaf2:#435424;--leaf3:#94a34a;--shell:#ffe9c8;--shell2:#d9a26f}
+:root{--side:16px}@media(min-width:960px){:root{--side:max(5vw,calc(50vw - 700px))}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--cloud);color:var(--ink);font:16px/1.5 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;-webkit-text-size-adjust:100%}
+h1,h2,.fat{font-family:"Bagel Fat One",Jua,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-weight:900;font-synthesis:none;line-height:1.05}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.sky{position:relative;overflow:hidden;background:linear-gradient(var(--sky1),var(--sky2) 28%,var(--sky3) 60%,var(--sky4))}
+.top{position:relative;z-index:1;padding:20px var(--side) 0;color:#fff}
+.top h1{margin:0;font-size:clamp(34px,9.6vw,58px)}
+.top p{margin:6px 0 0;font-weight:600}
+#isle{position:relative;margin:0;height:380px;cursor:pointer}
+#isle svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#rock{animation:bob 7s ease-in-out infinite alternate;will-change:transform}
+@keyframes bob{from{transform:translateY(-3px)}to{transform:translateY(3px)}}
+.r0{fill:var(--r0)}.r1{fill:var(--r1)}.r2{fill:var(--r2)}.r3{fill:var(--r3)}.r4{fill:var(--r4)}.r5{fill:var(--r5)}
+.gain{fill:var(--gain);transform-box:fill-box;animation:grow .9s .25s cubic-bezier(.2,.8,.2,1) backwards}
+.gain.l{transform-origin:right}.gain.r{transform-origin:left}
+@keyframes grow{from{transform:scaleX(0)}}
+#lv,#how,#tag{position:absolute;margin:0;line-height:1.4}
+#lv{background:#fff;color:#12283f;border-radius:12px;padding:5px 11px;font-size:14px;font-weight:700;white-space:nowrap}
+#lv::before{content:"";position:absolute;left:-7px;bottom:9px;border:solid transparent;border-width:5px 8px 5px 0;border-right-color:#fff}
+#how,#tag{color:var(--skyink);font-size:14px;font-weight:600}
+#tag b{display:block;font-size:15px;font-weight:800;white-space:pre-wrap;overflow-wrap:anywhere}
+#tag .fat{display:block;font-size:30px;margin:3px 0 2px}
+#tag span{display:block}
+@media(min-width:1260px){.top{position:absolute;left:0;top:28px}#how{font-size:16px}#tag{font-size:16px}#tag b{font-size:18px}#tag .fat{font-size:42px}}
+</style>
+<header class="sky">
+  <div class="top">
+    <h1>제네시스 길포 현황</h1>
+    <p id="when"></p>
+  </div>
+  <figure id="isle">
+    <svg id="far" aria-hidden="true"></svg>
+    <svg id="rock" role="img" aria-labelledby="how"></svg>
+    <svg id="near" aria-hidden="true"></svg>
+    <p id="lv"></p>
+    <figcaption id="how"></figcaption>
+    <div id="tag" aria-live="polite"></div>
+  </figure>
+</header>
+
+<style>
+main{padding:6px var(--side) 36px}
+.bar{display:grid;gap:8px}
+select,.tabs{border:2px solid var(--ink);border-radius:14px;background:var(--cloud)}
+select{appearance:none;-webkit-appearance:none;width:100%;height:50px;padding:0 44px 0 16px;color:var(--ink);font:inherit;font-weight:700;cursor:pointer;
+background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(-45deg,transparent 50%,var(--ink) 50%);background-size:8.6px 8px;background-position:calc(100% - 25px) 55%,calc(100% - 17px) 55%;background-repeat:no-repeat}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);padding:3px}
+.tabs button{height:40px;border:0;border-radius:10px;background:none;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--cloud)}
+:focus-visible{outline:3px solid var(--sky2);outline-offset:2px}
+#def{margin:12px 0 2px;color:var(--soft);font-size:15px;text-wrap:pretty}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+thead th{position:sticky;top:0;z-index:1;background:var(--cloud);height:36px;font-size:14px;font-weight:600;color:var(--soft);text-align:right;padding:0 0 0 8px;white-space:nowrap}
+thead th::after{content:"";position:absolute;left:0;right:-1px;bottom:0;height:2px;background:var(--ink)}thead th:last-child::after{right:0}
+thead th.on{color:var(--ink);font-weight:800}
+thead i{font-style:normal;margin-right:3px}
+thead th:nth-child(-n+2){text-align:left}thead th:nth-child(2){padding-left:4px}thead th:first-child,td.k{padding-left:0;width:38px}
+tbody td,tbody th{height:46px;padding:4px 0 4px 8px;border-bottom:1px solid var(--line);text-align:right;font-size:14px;font-weight:500;color:var(--soft);white-space:nowrap}
+tbody .on{color:var(--ink);font-weight:800}
+tbody th{text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.25;font-size:15px;font-weight:700;color:var(--ink);padding-left:4px}
+tbody th small{font-size:13px;font-weight:500;color:var(--soft)}
+tbody th em{font-style:normal;font-size:13px;font-weight:700;margin-left:5px;color:var(--soft)}
+td.k{text-align:left;color:var(--ink)}td.k .fat{font-size:18px}
+td.k span{display:block;font-size:13px;line-height:1;font-weight:700;color:var(--soft)}td.k .up{color:var(--up)}
+tr.big td,tr.big th{height:58px}tr.big td.k .fat{font-size:26px}tr.big th{font-size:17px}tr.big th small{font-size:14px}tr.big td{font-size:15px}
+mark{background:var(--gain);color:#12283f;border-radius:6px;padding:2px 5px;margin-right:-5px;font-weight:700}
+tr.me td,tr.me th{background:var(--pick)}tr.me td.k{box-shadow:-16px 0 0 var(--pick)}tr.me td:last-child{box-shadow:16px 0 0 var(--pick)}
+#none{margin:0 0 6px;padding:12px 14px;border-radius:12px;background:var(--gain);color:#12283f;font-weight:600}
+#none[hidden]{display:none}
+@media(max-width:559px){.grown th small:not(:only-child){display:block}.long{font-size:13px;letter-spacing:-.02em}}
+@media(min-width:560px){tbody td{font-size:16px}tbody th{font-size:17px}tbody th small{font-size:15px}tr.big td{font-size:18px}tr.big th{font-size:20px}td.k,thead th:first-child{width:60px}thead th{font-size:15px}
+.bar{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}tbody td,tbody th,thead th,thead th:nth-child(2){padding-left:20px}}
+@media(min-width:960px){main{display:grid;grid-template-columns:270px minmax(0,1fr);gap:56px;padding:26px var(--side) 60px}.bar{grid-template-columns:1fr;align-content:start;position:sticky;top:20px;align-self:start}
+.tabs{grid-template-columns:1fr}.tabs button{height:46px}.board #def{margin-top:4px}}
+</style>
+<main>
+  <div class="bar">
+    <label class="vh" for="me">내 닉네임 고르기</label>
+    <select id="me"><option value="">내 닉네임 고르기</option></select>
+    <div class="tabs" role="group" aria-label="순위 기준">
+      <button id="t-cur" data-k="cur" aria-pressed="true">현재 순위</button>
+      <button id="t-gain" data-k="gain" aria-pressed="false">누적 순위</button>
+      <button id="t-base" data-k="base" aria-pressed="false">기존 순위</button>
+    </div>
+  </div>
+  <section class="board" aria-label="길드원별 길포">
+    <p id="def"></p>
+    <p id="none" hidden>아직 누적이 없어요. 다음 사진이 올라오면 많이 늘어난 순서로 보여요.</p>
+    <table>
+      <thead><tr><th scope="col">순위</th><th scope="col">닉네임</th><th scope="col" data-k="base">기존</th><th scope="col" data-k="gain"><i>+</i>누적</th><th scope="col" data-k="cur"><i>=</i>현재</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </section>
+</main>
+
+<style>
+footer{position:relative;background:linear-gradient(var(--sky2),var(--sky1));color:#fff;padding:76px var(--side) 40px;overflow:hidden}
+footer svg{position:absolute;left:0;top:0;width:100%;height:60px}
+footer h2{margin:0 0 10px;font-size:28px}
+#log{list-style:none;margin:0;padding:0;max-width:760px;font-variant-numeric:tabular-nums}
+#log li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:12px 0;border-top:1px solid #ffffff4d}
+#log b{font-weight:700}#log .fat{font-size:22px;text-align:right}#log span{grid-column:1/-1;font-size:15px}
+#log [hidden]{display:none}.more button{height:44px;padding:0 18px;border:2px solid #fff;border-radius:14px;background:none;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+footer p{margin:14px 0 0;font-size:15px;max-width:60ch}
+@media(min-width:960px){footer{padding-block:92px 56px}}
+</style>
+<footer>
+  <svg id="under" aria-hidden="true"></svg>
+  <div>
+    <h2>갱신 기록</h2>
+    <ol id="log"></ol>
+    <p>숫자는 게임 길드원 화면 사진에서 옮겨요. 틀린 게 보이면 운영진에게 알려 주세요.</p>
+  </div>
+</footer>
+
+<!--
+  갱신하는 법: updates 끝에 새 기록을 더하고, 길드원마다 배열 끝에 그날 길포를 하나씩 더한다.
+  배열의 n번째 숫자 = n번째 기록의 길포. 그날 명단에 없으면 null.
+  members 순서는 가장 최근 게임 화면 순서. 닉네임이 빈 사람은 "".
+  기존 길포 = baseFrom번째 기록부터 처음 나온 숫자, 누적 = 현재 - 기존.
+-->
+<script type="application/json" id="data">
+{"guild":"제네시스","baseFrom":0,
+"updates":[
+{"at":"2026-12-26T21:35","lv":31,"gp":2961669,"next":3172525}
+],
+"members":[
+["Genesis.Kyung",[133805]],
+["GENESIS.피올",[84643]],
+["Genesis.84",[81391]],
+["Genesis.도로롱",[70007]],
+["Dowex",[65373]],
+["ㅏㅗㄴ",[64017]],
+["우주최강칡",[62737]],
+["Genesis.콜라",[56682]],
+["Hyperventilation",[48767]],
+["",[42939]],
+["Genesis.신성",[37679]],
+["Genesis.쾌승",[21640]],
+["Genesis.닉스",[21629]],
+["서릐쨩",[18559]],
+["Genesis.ksyung",[17383]],
+["Genesis.RJ",[16746]],
+["디디스",[13368]],
+["나빠입니다",[11353]],
+["Genesis.스 파",[9621]],
+["Genesis.젤리",[8591]],
+["Genesis.믿음",[6517]],
+["Hanako 나나",[6289]],
+["헤이즈ℓ",[5400]],
+["베르나❤️",[5259]],
+["죽는줄알았다",[4965]],
+["금타",[3544]],
+["Genesis.리치",[3434]],
+["Genesis.즐겁게살자",[2867]],
+["Genesis.결정",[2021]],
+["MZ용 =ටㅇට=",[1710]],
+["굴착기",[1013]],
+["Genesis.주",[578]],
+["Genesis.물속성애자",[474]],
+["Genesis.은숙박",[426]],
+["베르릉",[425]],
+["월  아",[247]],
+["이화°",[138]],
+["가 올",[126]],
+["白蓮華",[125]],
+["Genesis.도깨비",[112]],
+["Genesis.739",[42]],
+["Genesis.지용",[0]],
+["「GE」지용",[0]]
+]}
+</script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const num = n => Number(n).toLocaleString('ko-KR');
+const sgn = n => (n > 0 ? '+' : '') + num(n);
+const D = JSON.parse($('#data').textContent);
+const U = D.updates.length - 1, B = D.baseFrom || 0, last = D.updates[U];
+const day = s => { const [d, t] = s.split('T'), [y, m, n] = d.split('-').map(Number);
+  return { md: `${m}월 ${n}일`, w: '일월화수목금토'[new Date(Date.UTC(y, m - 1, n)).getUTCDay()], t }; };
+
+/* ---- 숫자 ---- */
+const all = D.members.map(([name, gp]) => {
+  const b = gp.findIndex((v, k) => k >= B && v != null);
+  return { name: name || '(공백닉)', blank: !name, gp, base: gp[b], from: b, cur: gp[U], gain: gp[U] - gp[b] };
+});
+const M = all.filter(m => m.cur != null);
+const ranked = (list, f, share) => {
+  const s = [...list].sort((a, b) => f(b) - f(a)), r = new Map();
+  s.forEach((m, i) => r.set(m, share && i && f(s[i - 1]) === f(m) ? r.get(s[i - 1]) : i + 1));
+  return [s, r];
+};
+const R = { cur: ranked(M, m => m.cur), base: ranked(M, m => m.base), gain: ranked(M, m => m.gain, true) };
+const was = all.filter(m => U > 0 && m.gp[U - 1] != null);
+const P = U > B ? { cur: ranked(was, m => m.gp[U - 1])[1],
+  gain: U - 1 > B ? ranked(was.filter(m => m.from < U), m => m.gp[U - 1] - m.base, true)[1] : new Map() } : { cur: new Map(), gain: new Map() };
+const grown = M.some(m => m.gain > 0);
+const nice = m => m.blank ? `<small>${esc(m.name)}</small>` :
+  /^[ -~]{15,}$/.test(m.name) && !/^genesis\./i.test(m.name) ? `<span class="long">${esc(m.name)}</span>` :
+  esc(m.name).replace(/^(genesis\.|「GE」)(?=.)/i, '<small>$1</small><wbr>');
+
+/* ---- 표 ---- */
+let tab = 'cur', me = '', peek = null;
+const byName = n => M.find(m => m.name === n);
+const cell = (k, v) => `<td class="${k === tab ? 'on' : ''}">${v}</td>`;
+function table() {
+  const flat = tab === 'gain' && !grown, [list, rank] = R[flat ? 'cur' : tab];
+  $('#none').hidden = !flat; $('table').classList.toggle('grown', grown);
+  document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === tab));
+  document.querySelectorAll('thead th[data-k]').forEach(h => h.classList.toggle('on', h.dataset.k === tab));
+  $('#rows').innerHTML = list.map((m, i) => {
+    const n = flat || (tab === 'gain' && m.gain <= 0) ? '-' : rank.get(m);
+    const d = P[tab]?.has(m) && n !== '-' ? P[tab].get(m) - rank.get(m) : 0;
+    const mv = d ? `<span class="${d > 0 ? 'up' : ''}" aria-label="${Math.abs(d)}계단 ${d > 0 ? '상승' : '하락'}">${d > 0 ? '▲' : '▼'}${Math.abs(d)}</span>` : '';
+    return `<tr class="${n <= 3 ? 'big' : ''}${m.name === me ? ' me' : ''}"><td class="k"><b class="fat">${n}</b>${mv}</td>
+<th scope="row">${nice(m)}${m.from > B ? '<em>신규</em>' : ''}</th>${cell('base', num(m.base))}${
+      cell('gain', m.gain > 0 ? `<mark>${sgn(m.gain)}</mark>` : num(m.gain))}${cell('cur', num(m.cur))}</tr>`;
+  }).join('');
+}
+
+/* ---- 섬 ---- */
+const rnd = i => { const s = Math.sin(i * 127.1 + 11.7) * 43758.5453; return s - Math.floor(s); };
+const puffs = (C, y, r, seed, down) => { let s = '', x = -r * .4, i = seed;
+  while (x < C + r) { const q = r * (.72 + rnd(i) * .5); s += `<circle cx="${x.toFixed(1)}" cy="${(y + (down ? -1 : 1) * r * .35 * rnd(i + 9)).toFixed(1)}" r="${q.toFixed(1)}"/>`; x += q * 1.25; i++; }
+  return s; };
+const cloud = (x, y, s, o = 1) => `<path transform="translate(${x} ${y}) scale(${s})" fill="var(--puff)" opacity="${o}" d="M8 40a13 13 0 0 1 2-26 20 20 0 0 1 38-5 15 15 0 0 1 23 11 10.500 10.500 0 0 1 1 20z"/>`;
+const wyrm = (x, y, s, flip) => `<g transform="translate(${x} ${y}) scale(${flip ? -s : s} ${s})" fill="#fff" opacity=".85"><path d="M3 50C16 57 27 55 37 48 45 52 55 51 63 45 69 41 72 36 76 32 80 33 85 32 89 29L94 25C92 22 88 20.500 84 20L79 11 77.500 19C73 19 69 22 66 26 60 32 52 35 44 36 33 38 23 44 3 50Z"/><path d="M61 34C55 19 45 7 27 1 31 9 30 15 25 21 32 20 37 23 37 29 42 27 47 30 48 37Z"/><path d="M7 51-5 43-2 57Z"/></g>`;
+const ball = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-2.500 0h5l-.8-16h-3.400z" fill="var(--r4)"/><circle cy="-23" r="13" fill="var(--leaf)"/><path d="M8-33a13 13 0 0 1-17 19A15 15 0 0 0 8-33z" fill="var(--leaf2)"/><ellipse cx="-4.500" cy="-29" rx="4.500" ry="3" fill="var(--leaf3)" transform="rotate(-28 -4.500 -29)"/></g>`;
+const pine = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-2 0h4v-17h-4z" fill="var(--r4)"/><path d="M0-42 9-26H5l7 12H-12l7-12h-4z" fill="var(--leaf2)"/><path d="M0-42-9-26h4l-7 12H-1z" fill="var(--leaf)"/></g>`;
+const shell = `<path d="M0 0C-15 0-23-11-23-25-23-42-11-58 0-58S23-42 23-25C23-11 15 0 0 0Z" fill="var(--shell)"/>
+<g fill="#ff9a4f"><ellipse cx="-9" cy="-44" rx="5" ry="6"/><ellipse cx="8" cy="-50" rx="3" ry="3.600"/><ellipse cx="12" cy="-22" rx="5.500" ry="6.500"/><ellipse cx="-13" cy="-15" rx="4.500" ry="5"/><ellipse cx="-1" cy="-10" rx="3" ry="3"/><ellipse cx="13" cy="-40" rx="3" ry="4"/></g>
+<path d="M7-57C20-40 20-14-4 0H0C15 0 23-11 23-25 23-41 14-55 7-57Z" fill="var(--shell2)" opacity=".75"/><ellipse cx="-4" cy="-54" rx="4.500" ry="1.700" fill="#fff" transform="rotate(-20 -4 -54)"/>`;
+const zig = [[-27, -29], [-17, -35], [-11, -28], [-4, -36], [3, -29], [9, -36], [16, -29], [27, -34]].map(p => p.join(' '));
+/* 길드 레벨 진행만큼 금이 가고, 90%를 넘으면 속이 보인다 */
+const egg = (x, y, s, p) => `<g transform="translate(${x} ${y}) scale(${s})">
+<defs><g id="sh">${shell}</g><clipPath id="lo"><path d="M${zig.join('L')}V10H-27Z"/></clipPath><clipPath id="up"><path d="M${zig.join('L')}V-70H-27Z"/></clipPath></defs>
+<ellipse cy="1" rx="30" ry="6" fill="var(--grass2)"/>
+${p >= .9 ? `<path d="M0 0C-15 0-23-11-23-25-23-42-11-58 0-58S23-42 23-25C23-11 15 0 0 0Z" fill="#3a1b14"/><g fill="#fff"><circle cx="-7.500" cy="-40" r="6"/><circle cx="7.500" cy="-40" r="6"/></g><g fill="#22110c"><circle cx="-6" cy="-40" r="3.700"/><circle cx="9" cy="-40" r="3.700"/></g><g fill="#fff"><circle cx="-7.200" cy="-41.500" r="1.200"/><circle cx="7.800" cy="-41.500" r="1.200"/></g>
+<use href="#sh" clip-path="url(#lo)"/><use href="#sh" clip-path="url(#up)" transform="translate(3 -17) rotate(9)"/>`
+  : `<use href="#sh"/><path d="M${zig.join('L')}" clip-path="url(#eg)" pathLength="100" stroke-dasharray="${(p * 100).toFixed(1)} 100" fill="none" stroke="#6b3a1f" stroke-width="2" stroke-linejoin="round"/><clipPath id="eg"><path d="M0 0C-15 0-23-11-23-25-23-42-11-58 0-58S23-42 23-25C23-11 15 0 0 0Z"/></clipPath>`}
+<path d="M-31-2Q0 13 31-2 27 9 0 9T-31-2Z" fill="var(--r3)"/><path d="M-29 0Q0 11 29 0M-24 5Q0 12 24 5M-31-3l9 7M31-3l-9 7M-12 4l8 4M13 4l-8 4" fill="none" stroke="var(--r0)" stroke-width="1.500" stroke-linecap="round"/></g>`;
+
+let L = [], geo = {};
+function island() {
+  const fig = $('#isle'), C = fig.clientWidth, wide = matchMedia('(min-width:1260px)').matches, mid = C >= 560;
+  const list = R.cur[0], max = Math.max(1, list[0].cur), n = list.length;
+  const h = wide ? 7 : mid ? 6 : 4.5, W = wide ? Math.min(620, C * .45) : Math.min(C - 32, 620), pad = parseFloat(getComputedStyle($('.top')).paddingLeft), cx = wide ? C - pad - W / 2 - (C - 2 * pad) * .09 : C / 2, top = wide ? 118 : mid ? 104 : 84, k = wide ? 1.25 : mid ? 1.15 : 1;
+  const solid = list.filter(m => m.cur / max * W >= 3.5).length;
+  L = list.map((m, i) => { const w = m.cur / max * W, small = w < 3.5;
+    const x = cx + (small ? (rnd(i) - .5) * 18 : i ? (rnd(i) - .5) * Math.min(12, w * .16) : 0);
+    return { m, i, w, small, x0: x - w / 2, x1: x + w / 2, x, y: top + i * h }; });
+  let back = '', face = '', gain = '', shade = '', peb = '';
+  const f = v => v.toFixed(1);
+  for (const l of L) {
+    if (!l.m.cur) continue;
+    if (l.small) { peb += `<circle class="r${l.i % 2 ? 4 : 3}" cx="${f(l.x)}" cy="${f(l.y + h / 2)}" r="${f(Math.max(1.3, 1 + l.w / 2))}"/>`; continue; }
+    const tone = Math.max(0, Math.min(5, Math.round(l.i / solid * 4.6 + (rnd(l.i + 40) - .5) * 1.5)));
+    const at = (x, w, c) => `<rect${c} x="${f(x)}" y="${f(l.y)}" width="${f(w)}" height="${h - .9}" rx="${Math.min(1.8, w / 2).toFixed(1)}"/>`;
+    back += `<rect x="${f(l.x0 + .6)}" y="${f(l.y)}" width="${f(l.w - 1.2)}" height="${h + .5}"/>`;
+    face += at(l.x0, l.w, ` class="r${tone}"`);
+    const g = Math.max(0, l.m.gain) / max * W / 2;
+    if (g > 0) { const q = Math.min(l.w / 2, Math.max(1.2, g)); gain += at(l.x0, q, ' class="gain l"') + at(l.x1 - q, q, ' class="gain r"'); }
+    shade += at(l.x0 + l.w * .64, l.w * .36, '');
+  }
+  const a = L[0].x0 - 3, b = L[0].x1 + 3, turf = (dy, deep, seed) => { let s = `M${f(a)} ${top - 1.5}Q${f(a)} ${top - 10 + dy} ${f(a + 12)} ${top - 10 + dy}H${f(b - 12)}Q${f(b)} ${top - 10 + dy} ${f(b)} ${top - 1.5}`, x = b, i = seed;
+    while (x > a) { const st = Math.min(x - a, 8 + rnd(i) * 13); s += `q${f(-st / 2)} ${f(deep * (.5 + rnd(i + 5)))} ${f(-st)} 0`; x -= st; i++; } return s + 'Z'; };
+  const T = (u, s, kind) => kind(f(cx + W * u), top - 7, s * k);
+  const ex = cx - W * (mid ? .015 : .09);
+  $('#rock').innerHTML = `<g fill="var(--deep)">${back}</g>${face}${gain}<g fill="#2a0f0a" opacity=".2">${shade}</g>${peb}<g id="slab"></g>
+${T(-.42, .82, pine)}${T(-.35, 1.08, pine)}${T(-.265, .8, ball)}${T(.43, .66, ball)}${T(.375, .72, pine)}${T(.31, .55, ball)}
+<path d="${turf(1, 13, 3)}" fill="var(--grass2)"/><path d="${turf(0, 6, 21)}" fill="var(--grass)"/>
+${egg(f(ex), top - 8, k, last.gp / last.next)}<g id="mark"></g>`;
+
+  $('#far').innerHTML = (wide ? cloud(-40, top + 60, 1.7) + cloud(C * .29, top + 170, 1.3, .9) + cloud(C - 96, top + 214, 1.6) : mid ? cloud(-40, top + 128, 1.4) + cloud(C - 118, top + 150, 1.6) : cloud(-26, top + 34, 1.05) + cloud(C - 46, top + 12, 1))
+    + (wide ? wyrm(C - pad - 10, 34, .55, true) + wyrm(pad + 330, 150, .5) + wyrm(pad + 270, 196, .3) : mid ? wyrm(C - 40, 34, .5, true) + wyrm(60, 40, .36) : wyrm(C - 30, -26, .36, true) + wyrm(40, 6, .27));
+  const r = mid ? 36 : 27, w2 = $('#under').clientWidth;
+  $('#under').innerHTML = `<g fill="var(--haze)" opacity=".5">${puffs(w2, 10, r * 1.2, 31, 1)}</g><g fill="var(--cloud)">${puffs(w2, 0, r, 77, 1)}</g>`;
+  geo = { C, wide, mid, h, top, n, k, ex, pad, r, end: top + n * h };
+  labels();
+}
+
+/* 글자 자리: 섬이 좁아지는 곳 옆. 글꼴이 늦게 오면 이것만 다시 맞춘다 */
+function labels() {
+  const { C, wide, mid, h, top, n, k, ex, pad, r, end } = geo, fig = $('#isle'), tag = $('#tag'), how = $('#how'), lv = $('#lv');
+  const tw = wide ? 230 : mid ? 190 : C < 380 ? 128 : 146, hw = wide ? 230 : mid ? 190 : C < 380 ? 116 : 134, tl = C - pad - tw;
+  const clear = t => { let j = n; for (let i = n - 1; i >= 0 && t(L[i]); i--) j = i; return top + j * h + 8; };
+  Object.assign(geo, { tl, tr: tl + tw, tmin: Math.max(clear(l => l.x1 + 11 < tl), wide ? top + 17 * h : 0), floor: 1e4 });
+  tag.style.width = tw + 'px'; tag.style.left = tl + 'px';
+  how.style.width = hw + 'px'; how.style.left = pad + 'px';
+  how.style.top = (wide ? top + 21 * h : Math.max(clear(l => l.x0 - 9 > pad + hw), geo.tmin)) + 'px';
+  lv.style.left = Math.min(ex + 33 * k, C - 8 - lv.offsetWidth) + 'px'; lv.style.top = top - 74 * k + 'px';
+  point();
+  const bank = mid ? 52 : 36, H = Math.max(end + 6, geo.tmin + tag.offsetHeight + 8, how.offsetTop + how.offsetHeight + 8) + bank, y = H - bank + 18;
+  fig.style.height = H + 'px'; geo.floor = H - bank;
+  $('#near').innerHTML = `<g fill="var(--haze)">${puffs(C, y + 4, r * 1.25, 60)}</g><g fill="var(--cloud)">${puffs(C, y + 22, r, 5)}<rect x="-2" y="${y + 24}" width="${C + 4}" height="${bank}"/></g>`;
+  point();
+}
+
+/* 고른 사람의 층을 가리키는 이름표 */
+function point() {
+  const m = peek || byName(me) || R.cur[0][0], l = L.find(x => x.m === m), rk = R.cur[1].get(m), up = R.cur[0][rk - 2], dn = R.cur[0][1];
+  const gap = up ? (up.cur === m.cur ? `${rk - 1}위와 동점` : `${rk - 1}위까지 ${num(up.cur - m.cur)}`) : dn ? `2위와 ${num(m.cur - dn.cur)} 차이` : '';
+  const step = U > 0 && m.gp[U - 1] != null ? m.cur - m.gp[U - 1] : null, tag = $('#tag');
+  tag.innerHTML = `<b>${rk}위 ${esc(m.name)}</b><strong class="fat">${num(m.cur)}</strong><span>${gap}</span>${m.gain > 0 ? `<span>누적 ${sgn(m.gain)}</span>` : ''}${step > 0 && step !== m.gain ? `<span>지난번보다 ${sgn(step)}</span>` : ''}`;
+  const { h, tl, tr, tmin, floor } = geo, y = l.y + h / 2, th = tag.offsetHeight;
+  const ty = Math.max(tmin, Math.min(y - 12, floor - th - 2)); tag.style.top = ty + 'px';
+  const X = Math.max(tl + 14, Math.min(tr - 6, l.x1 + 10)), f = v => v.toFixed(1), s = l.small ? 4 : 0;
+  const line = y < ty - 2 ? (l.x1 + 5 > X ? `M${f(X)} ${f(y)}V${f(ty - 1)}` : `M${f(l.x1 + s)} ${f(y)}H${f(X)}V${f(ty - 1)}`) : `M${f(l.x1 + s)} ${f(y)}H${f(tl - 7)}`;
+  $('#mark').innerHTML = `<path d="${line}" fill="none" stroke="var(--skyink)" stroke-width="2" stroke-linejoin="round"/>`;
+  $('#slab').innerHTML = !peek && !me ? '' : l.small || !m.cur ? `<circle cx="${f(l.x)}" cy="${f(y)}" r="4" fill="#fff"/>`
+    : `<rect x="${f(l.x0 - .5)}" y="${f(l.y - 1)}" width="${f(l.w + 1)}" height="${h + 1}" rx="2" fill="#fff"/>`;
+}
+
+/* ---- 글 ---- */
+{ const u = day(last.at), b = day(D.updates[B].at), sum = k => all.reduce((s, m) => s + (m.gp[k] != null && m.gp[k - 1] != null ? m.gp[k] - m.gp[k - 1] : 0), 0);
+  $('#when').textContent = `${u.md} ${u.w}요일 ${u.t} 업데이트`;
+  $('#lv').textContent = `Lv.${last.lv + 1}까지 ${num(last.next - last.gp)}`;
+  $('#how').textContent = '한 층이 길드원 한 명이에요. 길포가 많을수록 넓어요.' + (grown ? ' 노란 끝은 늘어난 누적이에요.' : '');
+  $('#def').textContent = `누적은 ${b.md} ${b.t}부터 늘어난 길포예요.`;
+  $('#log').innerHTML = D.updates.map((x, k) => { const d = day(x.at), c = all.filter(m => m.gp[k] != null), t = c.reduce((s, m) => s + m.gp[k], 0);
+    return `<li><b>${d.md} ${d.w}요일 ${d.t}</b><strong class="fat">${k === B ? '기존 길포' : sgn(sum(k))}</strong><span>길드원 ${c.length}명 합계 ${num(t)}</span></li>`; }).reverse().map((li, i, a) => i === 7 && a.length > 8 ? `<li class="more"><button>이전 기록 ${a.length - 7}개 더 보기</button></li>` + li.replace('<li', '<li hidden') : i > 7 ? li.replace('<li', '<li hidden') : li).join('');
+  $('.more button')?.addEventListener('click', () => { $('.more').remove(); document.querySelectorAll('#log [hidden]').forEach(x => x.hidden = false); });
+  $('#me').insertAdjacentHTML('beforeend', [...M].sort((a, b) => a.name.localeCompare(b.name, 'ko')).map(m => `<option value="${esc(m.name)}">${esc(m.name)}</option>`).join('')); }
+
+/* ---- 고르기 ---- */
+const keep = (k, v) => { try { v === undefined ? 0 : localStorage.setItem(k, v); return localStorage.getItem(k); } catch { return null; } };
+const setMe = (n, save) => { me = byName(n) ? n : ''; peek = null; $('#me').value = me; if (save) keep('gp-me', me); table(); if (L.length) point(); };
+const setTab = k => { if (R[k]) { tab = k; table(); } };
+$('#me').addEventListener('change', e => setMe(e.target.value, true));
+document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => setTab(b.dataset.k)));
+$('#isle').addEventListener('click', e => { const y = e.clientY - $('#isle').getBoundingClientRect().top, i = Math.floor((y - geo.top) / geo.h); if (L[i]) { peek = L[i].m; point(); } });
+setMe(keep('gp-me') || '');
+let w0 = 0;
+const ro = new ResizeObserver(() => { const w = $('#isle').clientWidth; if (w && w !== w0) { w0 = w; island(); } });
+ro.observe($('#isle')); island(); w0 = $('#isle').clientWidth;
+document.fonts?.ready.then(labels); document.fonts?.addEventListener?.('loadingdone', labels);
+const hot = window.claude?.hot;
+hot?.snapshot?.(() => ({ me, tab }));
+hot?.ready?.(d => { if (d?.me) setMe(d.me); if (d?.tab) setTab(d.tab); });
+}
+</script>
+</body>
+</html>
