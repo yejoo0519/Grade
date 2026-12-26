@@ -150,57 +150,60 @@ footer p{margin:14px 0 0;font-size:15px;max-width:60ch}
   갱신하는 법: updates 끝에 새 기록을 더하고, 길드원마다 배열 끝에 그날 길포를 하나씩 더한다.
   배열의 n번째 숫자 = n번째 기록의 길포. 그날 명단에 없으면 null.
   members 순서는 가장 최근 게임 화면 순서. 닉네임이 빈 사람은 "".
+  찍은 때를 모르는 기록은 at을 null로 둔다.
   기존 길포 = baseFrom번째 기록부터 처음 나온 숫자, 누적 = 현재 - 기존.
 -->
 <script type="application/json" id="data">
 {"guild":"제네시스","baseFrom":0,
 "updates":[
-{"at":"2026-12-26T21:35","lv":31,"gp":2961669,"next":3172525}
+{"at":null,"lv":31,"gp":2961669,"next":3172525},
+{"at":"2026-12-26T22:04","lv":32,"gp":3178095,"next":3536925}
 ],
 "members":[
-["Genesis.Kyung",[133805]],
-["GENESIS.피올",[84643]],
-["Genesis.84",[81391]],
-["Genesis.도로롱",[70007]],
-["Dowex",[65373]],
-["ㅏㅗㄴ",[64017]],
-["우주최강칡",[62737]],
-["Genesis.콜라",[56682]],
-["Hyperventilation",[48767]],
-["",[42939]],
-["Genesis.신성",[37679]],
-["Genesis.쾌승",[21640]],
-["Genesis.닉스",[21629]],
-["서릐쨩",[18559]],
-["Genesis.ksyung",[17383]],
-["Genesis.RJ",[16746]],
-["디디스",[13368]],
-["나빠입니다",[11353]],
-["Genesis.스 파",[9621]],
-["Genesis.젤리",[8591]],
-["Genesis.믿음",[6517]],
-["Hanako 나나",[6289]],
-["헤이즈ℓ",[5400]],
-["베르나❤️",[5259]],
-["죽는줄알았다",[4965]],
-["금타",[3544]],
-["Genesis.리치",[3434]],
-["Genesis.즐겁게살자",[2867]],
-["Genesis.결정",[2021]],
-["MZ용 =ටㅇට=",[1710]],
-["굴착기",[1013]],
-["Genesis.주",[578]],
-["Genesis.물속성애자",[474]],
-["Genesis.은숙박",[426]],
-["베르릉",[425]],
-["월  아",[247]],
-["이화°",[138]],
-["가 올",[126]],
-["白蓮華",[125]],
-["Genesis.도깨비",[112]],
-["Genesis.739",[42]],
-["Genesis.지용",[0]],
-["「GE」지용",[0]]
+["Genesis.Kyung",[133805,159065]],
+["GENESIS.피올",[84643,113977]],
+["Genesis.84",[81391,104103]],
+["Dowex",[65373,80653]],
+["Genesis.도로롱",[70007,75825]],
+["Genesis.콜라",[56682,67559]],
+["우주최강칡",[62737,67125]],
+["Hyperventilation",[48767,64363]],
+["ㅏㅗㄴ",[64017,64017]],
+["",[42939,42939]],
+["Genesis.신성",[37679,38332]],
+["Genesis.ksyung",[17383,37409]],
+["Genesis.도깨비",[112,22590]],
+["Genesis.닉스",[21629,21658]],
+["Genesis.쾌승",[21640,21640]],
+["서릐쨩",[18559,18559]],
+["Genesis.RJ",[16746,16746]],
+["白蓮華",[125,14137]],
+["Genesis.리치",[3434,13641]],
+["디디스",[13368,13521]],
+["나빠입니다",[11353,11353]],
+["가 올",[126,10021]],
+["Genesis.스 파",[9621,9621]],
+["Genesis.젤리",[8591,8607]],
+["Genesis.믿음",[6517,6522]],
+["Hanako 나나",[6289,6299]],
+["베르나❤️",[5259,6295]],
+["월  아",[247,6123]],
+["헤이즈ℓ",[5400,5416]],
+["죽는줄알았다",[4965,5020]],
+["금타",[3544,3570]],
+["Genesis.즐겁게살자",[2867,3059]],
+["Genesis.결정",[2021,2083]],
+["MZ용 =ටㅇට=",[1710,1710]],
+["Genesis.은숙박",[426,1393]],
+["270621",[null,1308]],
+["굴착기",[1013,1013]],
+["Genesis.주",[578,677]],
+["Genesis.물속성애자",[474,474]],
+["베르릉",[425,425]],
+["이화°",[138,138]],
+["Genesis.739",[42,82]],
+["「GE」지용",[0,0]],
+["Genesis.지용",[0,0]]
 ]}
 </script>
 <script>
@@ -347,13 +350,13 @@ function point() {
 }
 
 /* ---- 글 ---- */
-{ const u = day(last.at), b = day(D.updates[B].at), sum = k => all.reduce((s, m) => s + (m.gp[k] != null && m.gp[k - 1] != null ? m.gp[k] - m.gp[k - 1] : 0), 0);
+{ const u = day(last.at), b = D.updates[B].at && day(D.updates[B].at), sum = k => all.reduce((s, m) => s + (m.gp[k] != null && m.gp[k - 1] != null ? m.gp[k] - m.gp[k - 1] : 0), 0);
   $('#when').textContent = `${u.md} ${u.w}요일 ${u.t} 업데이트`;
   $('#lv').textContent = `Lv.${last.lv + 1}까지 ${num(last.next - last.gp)}`;
   $('#how').textContent = '한 층이 길드원 한 명이에요. 길포가 많을수록 넓어요.' + (grown ? ' 노란 끝은 늘어난 누적이에요.' : '');
-  $('#def').textContent = `누적은 ${b.md} ${b.t}부터 늘어난 길포예요.`;
-  $('#log').innerHTML = D.updates.map((x, k) => { const d = day(x.at), c = all.filter(m => m.gp[k] != null), t = c.reduce((s, m) => s + m.gp[k], 0);
-    return `<li><b>${d.md} ${d.w}요일 ${d.t}</b><strong class="fat">${k === B ? '기존 길포' : sgn(sum(k))}</strong><span>길드원 ${c.length}명 합계 ${num(t)}</span></li>`; }).reverse().map((li, i, a) => i === 7 && a.length > 8 ? `<li class="more"><button>이전 기록 ${a.length - 7}개 더 보기</button></li>` + li.replace('<li', '<li hidden') : i > 7 ? li.replace('<li', '<li hidden') : li).join('');
+  $('#def').textContent = b ? `누적은 ${b.md} ${b.t}부터 늘어난 길포예요.` : '누적은 기존 기록 뒤로 늘어난 길포예요.';
+  $('#log').innerHTML = D.updates.map((x, k) => { const d = x.at && day(x.at), c = all.filter(m => m.gp[k] != null), t = c.reduce((s, m) => s + m.gp[k], 0);
+    return `<li><b>${d ? `${d.md} ${d.w}요일 ${d.t}` : '첫 기록'}</b><strong class="fat">${k === B ? '기존 길포' : sgn(sum(k))}</strong><span>길드원 ${c.length}명 합계 ${num(t)}</span></li>`; }).reverse().map((li, i, a) => i === 7 && a.length > 8 ? `<li class="more"><button>이전 기록 ${a.length - 7}개 더 보기</button></li>` + li.replace('<li', '<li hidden') : i > 7 ? li.replace('<li', '<li hidden') : li).join('');
   $('.more button')?.addEventListener('click', () => { $('.more').remove(); document.querySelectorAll('#log [hidden]').forEach(x => x.hidden = false); });
   $('#me').insertAdjacentHTML('beforeend', [...M].sort((a, b) => a.name.localeCompare(b.name, 'ko')).map(m => `<option value="${esc(m.name)}">${esc(m.name)}</option>`).join('')); }
 
